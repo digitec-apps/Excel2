@@ -17,8 +17,8 @@ vengan de Sofys (Abelardo, Rosario, Gloria).
 
 ### 1.1 Proveedores bloqueados: `BLQPRO = S`
 
-En el maestro de proveedores (`PRO.csv`), un proveedor con la columna **`BLQPRO` = `S`** está bloqueado y **no se usa nunca, para
-nada**: se trata como si no estuviera en el maestro.
+En el maestro de proveedores (`PRO.csv`), un proveedor con la columna **`BLQPRO` = `S`** está bloqueado y, **al importar y en los
+pedidos**, no se usa para nada: se trata como si no estuviera en el maestro (alcance exacto, más abajo).
 
 - No sirve para identificar al proveedor de un documento ni se propone como candidato, aunque coincidan el CIF o el nombre.
   Si el único que encaja es uno bloqueado, el proveedor queda sin identificar: `CODPRO` = `9999`, como dice la especificación.
