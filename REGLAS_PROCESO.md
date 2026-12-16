@@ -26,10 +26,10 @@ nada**: se trata como si no estuviera en el maestro.
 - **Los artículos no se quitan**: solo lo que es de ese proveedor (sus referencias, pedidos y compras). Un artículo que también vende
   otro proveedor no bloqueado sigue disponible con las referencias de ese otro.
 - **La columna no es obligatoria**: si el maestro no trae `BLQPRO`, no hay bloqueados y se usa todo como siempre, sin aviso.
-- Lo mismo en cualquier otro uso: respuestas por WhatsApp, consultas, listas de proveedores…
-- No afecta a los paneles que solo muestran información (p. ej. el histórico de compras del panel de ventas de Alabau): ahí
-  los bloqueados siguen saliendo. Sí afecta a todo lo que identifica proveedores para crear documentos o responder (si Alabau
-  importa un día facturas o albaranes de proveedor, se aplica).
+- **Dónde se aplica: solo al importar** — al generar un Excel 2 (facturas y albaranes de proveedor…) y en los **pedidos** (por
+  WhatsApp, correo o lo que sea). Si Alabau importa un día facturas o albaranes de proveedor, se aplica.
+- **Dónde no: paneles de ventas, históricos, analítica y consultas.** Ahí los bloqueados siguen saliendo como cualquier otro (p. ej. el
+  histórico de compras del panel de Alabau o las consultas de ventas de Dulmont).
 - Sofys (Rosario) va a quitar los bloqueados del maestro que se exporta, pero **el filtro se aplica igualmente**, por si alguno
   sigue llegando.
 
@@ -37,6 +37,7 @@ nada**: se trata como si no estuviera en el maestro.
 
 | Fecha | Regla | Pedido por |
 |---|---|---|
+| 16-12-2026 | 1.1 Alcance: solo importación (Excel 2) y pedidos; no paneles, históricos, analítica ni consultas | JP (mismo chat) |
 | 16-12-2026 | 1.1 Aclaraciones: `BLQPRO` no es obligatoria; los artículos no se quitan, solo lo del proveedor bloqueado | JP (mismo chat) |
 | 16-12-2026 | 1.1 Aclaración: no se aplica a paneles que solo muestran información | JP (mismo chat) |
 | 16-12-2026 | 1.1 Proveedores con `BLQPRO = S`: no se usan para nada (si solo encaja uno bloqueado, `9999`; tampoco sus referencias ni pedidos pendientes) | JP (chat «Excel2», Desarrollo IA; confirmado el mismo día) |
