@@ -9,6 +9,7 @@ WinSofys los documentos leídos con IA (facturas y albaranes de proveedor, pedid
 |---|---|
 | [ESPECIFICACION.md](ESPECIFICACION.md) | Columnas de cada hoja, en orden: significado, si es obligatoria, formato y reglas por tipo de documento |
 | [CAMBIOS.md](CAMBIOS.md) | Control de cambios: versión, fecha, quién lo pidió y qué cambió |
+| [REGLAS_PROCESO.md](REGLAS_PROCESO.md) | Reglas del proceso: cómo usar los maestros de WinSofys antes de escribir un Excel 2 (p. ej. proveedores bloqueados), en todos los proyectos |
 | [ejemplo/Excel2_ejemplo.xlsx](ejemplo/Excel2_ejemplo.xlsx) | Fichero de ejemplo de la versión vigente (facturas de proveedor, CFP), hojas Cabecera y Detalle con todas las columnas en su orden |
 | [ejemplo/Excel2_ejemplo_CAP.xlsx](ejemplo/Excel2_ejemplo_CAP.xlsx) | El mismo, para albaranes de proveedor (CAP) |
 
@@ -16,8 +17,9 @@ Los ejemplos llevan datos inventados y están generados con el escritor real (`a
 
 ## Regla
 
-1. **Nadie genera un Excel 2 sin leer antes este repositorio** (ESPECIFICACION.md, CAMBIOS.md y el ejemplo). Ni las aplicaciones de
-   `digitec-apps/apps`, ni chats de Claude, ni personas.
+1. **Nadie genera un Excel 2 sin leer antes este repositorio** (ESPECIFICACION.md, CAMBIOS.md, REGLAS_PROCESO.md y el ejemplo). Ni
+   las aplicaciones de `digitec-apps/apps`, ni chats de Claude, ni personas. Un proyecto que solo lea los maestros de WinSofys
+   (sin generar Excel 2) también sigue REGLAS_PROCESO.md.
 2. **Cualquier cambio de formato se sube aquí en el mismo momento en que se acuerda**, en una sola confirmación con las tres cosas:
    - el **ejemplo** regenerado (`ejemplo/…xlsx`),
    - la **especificación** actualizada (y la «Versión vigente» de este README),

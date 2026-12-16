@@ -1,0 +1,34 @@
+# Excel 2 de WinSofys — Reglas del proceso
+
+El Excel 2 no es solo un fichero: es la salida de un proceso que lee los **maestros de WinSofys** (proveedores, clientes,
+artículos, pedidos…) para decidir qué se pone en él. [ESPECIFICACION.md](ESPECIFICACION.md) dice **cómo es el fichero**; este
+documento dice **cómo hay que usar los maestros y los datos** antes de escribirlo, y lo que WinSofys espera al importar o exportar.
+
+Vale para **cualquier proyecto que use WinSofys con IA**: lectura de facturas y albaranes de proveedor, pedidos por WhatsApp,
+pedidos manuscritos, respuestas a consultas… genere o no un Excel 2, en cuanto lea un maestro de WinSofys. Lo normal es que
+vengan de Sofys (Abelardo, Rosario, Gloria).
+
+- **Al empezar un proyecto nuevo que use Excel 2 o los maestros de WinSofys, se lee este documento**, igual que la especificación.
+- Una regla que solo afecta a un cliente no va aquí: va en su módulo de `digitec-apps/apps`.
+- Cada regla nueva lleva fecha y quién la pidió, y una fila en el registro del final. Lo más reciente, arriba del registro.
+- Estas reglas no cambian columnas: no suben la versión del formato.
+
+## 1. Maestros
+
+### 1.1 Proveedores bloqueados: `BLQPRO = S`
+
+En el maestro de proveedores (`PRO.csv`), un proveedor con la columna **`BLQPRO` = `S`** está bloqueado y **no se usa nunca, para
+nada**: se trata como si no estuviera en el maestro.
+
+- No sirve para identificar al proveedor de un documento ni se propone como candidato, aunque coincidan el CIF o el nombre.
+  Si el único que encaja es uno bloqueado, el proveedor queda sin identificar: `CODPRO` = `9999`, como dice la especificación.
+- Tampoco se usan sus referencias de proveedor (`PRM.csv`) ni sus pedidos pendientes (`PEDPRO`).
+- Lo mismo en cualquier otro uso: respuestas por WhatsApp, consultas, listas de proveedores…
+- Sofys (Rosario) va a quitar los bloqueados del maestro que se exporta, pero **el filtro se aplica igualmente**, por si alguno
+  sigue llegando.
+
+## Registro
+
+| Fecha | Regla | Pedido por |
+|---|---|---|
+| 16-12-2026 | 1.1 Proveedores con `BLQPRO = S`: no se usan para nada | JP (chat «Excel2», Desarrollo IA) |
