@@ -31,4 +31,4 @@ nada**: se trata como si no estuviera en el maestro.
 
 | Fecha | Regla | Pedido por |
 |---|---|---|
-| 16-12-2026 | 1.1 Proveedores con `BLQPRO = S`: no se usan para nada | JP (chat «Excel2», Desarrollo IA) |
+| 16-12-2026 | 1.1 Proveedores con `BLQPRO = S`: no se usan para nada (si solo encaja uno bloqueado, `9999`; tampoco sus referencias ni pedidos pendientes) | JP (chat «Excel2», Desarrollo IA; confirmado el mismo día) |
