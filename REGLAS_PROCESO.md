@@ -23,6 +23,9 @@ nada**: se trata como si no estuviera en el maestro.
 - No sirve para identificar al proveedor de un documento ni se propone como candidato, aunque coincidan el CIF o el nombre.
   Si el único que encaja es uno bloqueado, el proveedor queda sin identificar: `CODPRO` = `9999`, como dice la especificación.
 - Tampoco se usan sus referencias de proveedor (`PRM.csv`) ni sus pedidos pendientes (`PEDPRO`).
+- **Los artículos no se quitan**: solo lo que es de ese proveedor (sus referencias, pedidos y compras). Un artículo que también vende
+  otro proveedor no bloqueado sigue disponible con las referencias de ese otro.
+- **La columna no es obligatoria**: si el maestro no trae `BLQPRO`, no hay bloqueados y se usa todo como siempre, sin aviso.
 - Lo mismo en cualquier otro uso: respuestas por WhatsApp, consultas, listas de proveedores…
 - No afecta a los paneles que solo muestran información (p. ej. el histórico de compras del panel de ventas de Alabau): ahí
   los bloqueados siguen saliendo. Sí afecta a todo lo que identifica proveedores para crear documentos o responder (si Alabau
@@ -34,5 +37,6 @@ nada**: se trata como si no estuviera en el maestro.
 
 | Fecha | Regla | Pedido por |
 |---|---|---|
+| 16-12-2026 | 1.1 Aclaraciones: `BLQPRO` no es obligatoria; los artículos no se quitan, solo lo del proveedor bloqueado | JP (mismo chat) |
 | 16-12-2026 | 1.1 Aclaración: no se aplica a paneles que solo muestran información | JP (mismo chat) |
 | 16-12-2026 | 1.1 Proveedores con `BLQPRO = S`: no se usan para nada (si solo encaja uno bloqueado, `9999`; tampoco sus referencias ni pedidos pendientes) | JP (chat «Excel2», Desarrollo IA; confirmado el mismo día) |
