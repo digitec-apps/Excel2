@@ -23,11 +23,13 @@ pedidos**, no se usa para nada: se trata como si no estuviera en el maestro (alc
 - No sirve para identificar al proveedor de un documento ni se propone como candidato, aunque coincidan el CIF o el nombre.
   Si el único que encaja es uno bloqueado, el proveedor queda sin identificar: `CODPRO` = `9999`, como dice la especificación.
 - Tampoco se usan sus referencias de proveedor (`PRM.csv`) ni sus pedidos pendientes (`PEDPRO`).
-- **Los artículos no se quitan**: solo lo que es de ese proveedor (sus referencias, pedidos y compras). Un artículo que también vende
-  otro proveedor no bloqueado sigue disponible con las referencias de ese otro.
+- **Artículos**: un artículo que solo vende un proveedor bloqueado (todos sus proveedores están bloqueados) **tampoco se usa**: no se
+  propone al leer facturas o albaranes de proveedor ni **se ofrece al cliente en los pedidos** (WhatsApp, correo…). Si también lo vende
+  otro proveedor no bloqueado, sigue disponible, con las referencias de ese otro. (Pendiente de concretar con JP de dónde se saca el
+  proveedor de un artículo: proveedor habitual de la ficha, `PROART`, referencias de proveedor, `PRM`, o los dos.)
 - **La columna no es obligatoria**: si el maestro no trae `BLQPRO`, no hay bloqueados y se usa todo como siempre, sin aviso.
-- **Dónde se aplica: solo al importar** — al generar un Excel 2 (facturas y albaranes de proveedor…) y en los **pedidos** (por
-  WhatsApp, correo o lo que sea). Si Alabau importa un día facturas o albaranes de proveedor, se aplica.
+- **Dónde se aplica**: al importar facturas y albaranes de proveedor (Excel 2) y en los **pedidos de cliente en tiempo real**
+  (WhatsApp, correo o lo que sea), también al ofrecer artículos. Si Alabau importa un día facturas o albaranes de proveedor, se aplica.
 - **Dónde no: paneles de ventas, históricos, analítica y consultas.** Ahí los bloqueados siguen saliendo como cualquier otro (p. ej. el
   histórico de compras del panel de Alabau o las consultas de ventas de Dulmont).
 - Sofys (Rosario) va a quitar los bloqueados del maestro que se exporta, pero **el filtro se aplica igualmente**, por si alguno
@@ -37,6 +39,7 @@ pedidos**, no se usa para nada: se trata como si no estuviera en el maestro (alc
 
 | Fecha | Regla | Pedido por |
 |---|---|---|
+| 16-12-2026 | 1.1 Artículos que solo vende un proveedor bloqueado: no se usan ni se ofrecen en pedidos | JP (mismo chat) |
 | 16-12-2026 | 1.1 Alcance: solo importación (Excel 2) y pedidos; no paneles, históricos, analítica ni consultas | JP (mismo chat) |
 | 16-12-2026 | 1.1 Aclaraciones: `BLQPRO` no es obligatoria; los artículos no se quitan, solo lo del proveedor bloqueado | JP (mismo chat) |
 | 16-12-2026 | 1.1 Aclaración: no se aplica a paneles que solo muestran información | JP (mismo chat) |
