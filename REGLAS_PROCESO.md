@@ -24,6 +24,9 @@ nada**: se trata como si no estuviera en el maestro.
   Si el único que encaja es uno bloqueado, el proveedor queda sin identificar: `CODPRO` = `9999`, como dice la especificación.
 - Tampoco se usan sus referencias de proveedor (`PRM.csv`) ni sus pedidos pendientes (`PEDPRO`).
 - Lo mismo en cualquier otro uso: respuestas por WhatsApp, consultas, listas de proveedores…
+- No afecta a los paneles que solo muestran información (p. ej. el histórico de compras del panel de ventas de Alabau): ahí
+  los bloqueados siguen saliendo. Sí afecta a todo lo que identifica proveedores para crear documentos o responder (si Alabau
+  importa un día facturas o albaranes de proveedor, se aplica).
 - Sofys (Rosario) va a quitar los bloqueados del maestro que se exporta, pero **el filtro se aplica igualmente**, por si alguno
   sigue llegando.
 
@@ -31,4 +34,5 @@ nada**: se trata como si no estuviera en el maestro.
 
 | Fecha | Regla | Pedido por |
 |---|---|---|
+| 16-12-2026 | 1.1 Aclaración: no se aplica a paneles que solo muestran información | JP (mismo chat) |
 | 16-12-2026 | 1.1 Proveedores con `BLQPRO = S`: no se usan para nada (si solo encaja uno bloqueado, `9999`; tampoco sus referencias ni pedidos pendientes) | JP (chat «Excel2», Desarrollo IA; confirmado el mismo día) |
