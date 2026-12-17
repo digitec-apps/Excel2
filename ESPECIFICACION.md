@@ -163,4 +163,4 @@ CSV con `;` y fila de títulos en `<sofysdat>\FICHEROS_IA\MAESTROS`, subidos por
 aplicación.
 
 Cómo hay que usar estos maestros (qué registros no se usan, etc.): [REGLAS_PROCESO.md](REGLAS_PROCESO.md). Por ejemplo, los
-proveedores con `BLQPRO = S` no se usan nunca.
+proveedores con `BLQPRO = S` no se usan nunca y los clientes con `BLQ = S` no pueden pedir.

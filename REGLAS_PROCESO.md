@@ -35,10 +35,30 @@ pedidos**, no se usa para nada: se trata como si no estuviera en el maestro (alc
 - Sofys (Rosario) va a quitar los bloqueados del maestro que se exporta, pero **el filtro se aplica igualmente**, por si alguno
   sigue llegando.
 
+### 1.2 Clientes bloqueados: `BLQ = S`
+
+En el maestro de clientes (`CLI.csv`), la columna **`BLQ`** dice si el cliente está bloqueado (Rosario la añadió el 17-12-2026):
+
+| `BLQ` | Significa | En pedidos |
+|---|---|---|
+| `S` | Bloqueado | **No puede pedir**: se trata como si no estuviera en el maestro |
+| `A` | Con avisos | **Sí puede pedir**, como cualquier otro |
+| `N` o vacío | Normal | Sí puede pedir |
+
+- Un cliente con `BLQ = S` no sirve para identificar al cliente de un pedido ni se propone como candidato, aunque coincidan el
+  nombre, el CIF o la población. Si el único que encaja es uno bloqueado, el cliente queda sin identificar: `CODCLI` = `9999`,
+  como dice la especificación.
+- **Pedidos por teléfono** (WhatsApp, voz): si la persona que escribe está autorizada (`CLP.csv`) solo para clientes bloqueados,
+  no se le toma el pedido; se le dice que no puede hacerlo por ahí y que llame a la empresa.
+- **La columna no es obligatoria**: si el maestro no trae `BLQ`, no hay bloqueados y se usa todo como siempre, sin aviso.
+- **Dónde se aplica y dónde no**: igual que la 1.1. Sí en los pedidos de cliente (WhatsApp, correo, manuscritos…) y al importar;
+  no en paneles de ventas, históricos, analítica ni consultas, donde el cliente bloqueado sale como cualquier otro.
+
 ## Registro
 
 | Fecha | Regla | Pedido por |
 |---|---|---|
+| 17-12-2026 | 1.2 Clientes con `BLQ = S` en `CLI.csv`: no pueden pedir (`A` = con avisos, sí pueden) | JP (chat de Utilpérez, Desarrollo IA), con la columna de Rosario |
 | 16-12-2026 | 1.1 Artículos que solo vende un proveedor bloqueado: no se usan ni se ofrecen en pedidos | JP (mismo chat) |
 | 16-12-2026 | 1.1 Alcance: solo importación (Excel 2) y pedidos; no paneles, históricos, analítica ni consultas | JP (mismo chat) |
 | 16-12-2026 | 1.1 Aclaraciones: `BLQPRO` no es obligatoria; los artículos no se quitan, solo lo del proveedor bloqueado | JP (mismo chat) |
