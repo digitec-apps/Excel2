@@ -41,6 +41,7 @@ En el maestro de clientes (`CLI.csv`), la columna **`BLQ`** dice si el cliente e
 
 | `BLQ` | Significa | En pedidos |
 |---|---|---|
+| 19-12-2026 | 2.1 Digitec Media: factura de Tech Data con parte de ISP y parte con IVA, partida en dos, ISP al proveedor `864` y el resto al `75` | Abelardo y Gloria (Sofys), por correo a JP; chat «Digitec Media - General» |
 | `S` | Bloqueado | **No puede pedir**: se trata como si no estuviera en el maestro |
 | `A` | Con avisos | **Sí puede pedir**, como cualquier otro |
 | `N` o vacío | Normal | Sí puede pedir |
@@ -53,6 +54,27 @@ En el maestro de clientes (`CLI.csv`), la columna **`BLQ`** dice si el cliente e
 - **La columna no es obligatoria**: si el maestro no trae `BLQ`, no hay bloqueados y se usa todo como siempre, sin aviso.
 - **Dónde se aplica y dónde no**: igual que la 1.1. Sí en los pedidos de cliente (WhatsApp, correo, manuscritos…) y al importar;
   no en paneles de ventas, históricos, analítica ni consultas, donde el cliente bloqueado sale como cualquier otro.
+
+## 2. Reglas de una empresa sin módulo en `apps`
+
+Las reglas de un solo cliente van en su módulo de `digitec-apps/apps`. Las empresas que no tienen módulo allí (sus facturas se
+procesan fuera de la plataforma) llevan sus reglas aquí, cada una con el nombre de la empresa en el título.
+
+### 2.1 Digitec Media: facturas de Tech Data con inversión del sujeto pasivo
+
+En el WinSofys de **Digitec Media**, Tech Data tiene **dos códigos de proveedor**: **`75`** (TECH DATA ESPAÑA, S.L.U.) para lo que
+lleva IVA normal y **`864`** (TECH DATA ESPAÑA S.L. UNIP) para lo que va con **inversión del sujeto pasivo** (ISP).
+
+- Cuando una factura de Tech Data tiene **una parte con ISP y otra con IVA**, en el Excel 2 salen **dos facturas**: una con
+  `CODPRO` = `864` con las líneas de ISP y otra con `CODPRO` = `75` con las líneas con IVA.
+- Las dos llevan el mismo `NUMFACPROVEEDOR`, la misma fecha y la misma `CARPETA`, y cada una su número IA (`NUMFACCAB`).
+  `BASE_IMPONIBLE`, `CUOTA_IVA` y `TOTAL` son los de su parte; entre las dos suman los de la factura.
+- El canon LPI (copyright fee) va con su artículo, en la parte que le toque a ese artículo.
+- En `OBSERVACIONES` de cada una se dice que es una factura partida y el número IA de la otra parte.
+- Si **toda** la factura es de ISP, va entera al `864` (así está metido en WinSofys el abono 8284874064). Pendiente de que Abelardo
+  lo confirme.
+- Ejemplo en WinSofys: la factura 8283639483 del 06-08-2026 está en el registro 2601017 (proveedor 864, 771,59) y en el registro
+  2601016 (proveedor 75, 22,05).
 
 ## Registro
 
