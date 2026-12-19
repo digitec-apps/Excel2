@@ -71,8 +71,8 @@ lleva IVA normal y **`864`** (TECH DATA ESPAÑA S.L. UNIP) para lo que va con **
   `BASE_IMPONIBLE`, `CUOTA_IVA` y `TOTAL` son los de su parte; entre las dos suman los de la factura.
 - El canon LPI (copyright fee) va con su artículo, en la parte que le toque a ese artículo.
 - En `OBSERVACIONES` de cada una se dice que es una factura partida y el número IA de la otra parte.
-- Si **toda** la factura es de ISP, va entera al `864` (así está metido en WinSofys el abono 8284874064). Pendiente de que Abelardo
-  lo confirme.
+- Si **toda** la factura es de ISP, va entera al `864`. Así las metió Sofys en agosto y septiembre de 2026 (8283639475, 8284023162,
+  8284704564 y el abono 8284874064).
 - Ejemplo en WinSofys: la factura 8283639483 del 06-08-2026 está en el registro 2601017 (proveedor 864, 771,59) y en el registro
   2601016 (proveedor 75, 22,05).
 
