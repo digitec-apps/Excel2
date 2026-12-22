@@ -24,6 +24,7 @@ Para saber qué esperar en los ficheros; no son versiones del formato.
 
 | Fecha | Aplicación | Pedido por | Regla |
 |---|---|---|---|
+| 22-12-2026 | Sofys 1.2.8 | Gloria (correo «FACTURAS», factura 2322 de Asempreses, IA-0000083) | `TEXTO_LEIDO` sin la referencia del proveedor (`CUOTA ASESORAMIENTO NOVIEMBRE`, no `CSS30 CUOTA…`). `DESCRIPCION` no cambia. Solo Sofys (JP): Dulmont sigue con referencia + descripción. El ejemplo CFP ya va así. |
 | 01-12-2026 | Sofys 1.2.5 | Gloria | Línea en blanco (artículo `-`) antes de cada pedido de una factura que agrupa varios, menos el primero. |
 | 20-11-2026 | Sofys 1.2.4 | Gloria | Un renglón impreso de la factura = una línea (no se juntan N/PED, «Cliente:», etc.). |
 | 19-11-2026 | Sofys 1.2.3 | JP | Pasan todas las líneas de la factura; HORATECS, HORATECD y `-` llevan en DESCRIPCION el texto de la factura. |

@@ -95,7 +95,7 @@ Orden fijo (17 columnas, A–Q). Títulos para CFP; en otros tipos, ver la tabla
 | D | `LINEA` | **10, 20, 30…** dentro de cada documento, por el orden de las líneas (para poder insertar entre medias) | Sí | número |
 | E | `CODART` | Código del artículo en WinSofys. Sin artículo que encaje: **`-`** (texto libre) | Sí | texto |
 | F | `DESCRIPCION` | Descripción del artículo elegido en el maestro. Para los genéricos (HORATECS, HORATECD…) y `-`, el texto del documento | Sí | texto |
-| G | `TEXTO_LEIDO` | Lo que pone el documento en esa línea (referencia + descripción) | Sí | texto |
+| G | `TEXTO_LEIDO` | Lo que pone el documento en esa línea (referencia + descripción). **Sofys (CFP): solo la descripción, sin la referencia del proveedor** (Gloria, 22-12-2026) | Sí | texto |
 | H | `CANTIDAD` | En la unidad del artículo en WinSofys. **Si el documento no la dice y la línea tiene precio o importe: 1.** Líneas de texto: 0 | Sí | número |
 | I | `PRECIO` | Precio **bruto** (antes del descuento). Si falta y hay importe: importe / (cantidad × (1 − DTO/100)). Sin precio ni importe: 0 | Sí | número |
 | J | `DTO` | % de descuento de la línea. Vacío → 0 | Sí | número |
@@ -135,6 +135,9 @@ Vacías → 0 en CANTIDAD, PRECIO y DTO.
   la mitad).
 - Sofys: cuando una factura agrupa varios pedidos («****** N/PED …»), una línea en blanco con artículo `-` antes de cada pedido menos
   el primero (ajuste de Sofys, activado).
+- Sofys: `TEXTO_LEIDO` lleva solo la descripción de la línea, sin la referencia o código del artículo del proveedor (p. ej. `CUOTA
+  ASESORAMIENTO NOVIEMBRE`, no `CSS30 CUOTA ASESORAMIENTO NOVIEMBRE`). `DESCRIPCION` no cambia: en las líneas `-` sigue con el texto
+  completo de la factura. Dulmont (CAP) sigue con referencia + descripción.
 - CIF, BASE_IMPONIBLE, CUOTA_IVA y TOTAL rellenos.
 
 **Albaranes de proveedor (CAP)**
