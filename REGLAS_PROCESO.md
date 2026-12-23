@@ -41,6 +41,7 @@ En el maestro de clientes (`CLI.csv`), la columna **`BLQ`** dice si el cliente e
 
 | `BLQ` | Significa | En pedidos |
 |---|---|---|
+| 23-12-2026 | 2.1 vuelve a la versión del 19-12-2026: la parte con ISP de Tech Data al proveedor `864` (desbloqueado) y la parte con IVA al `75`. Anula el cambio del 22-12-2026, que fue un malentendido | Gloria (Sofys) a JP; chat «Digitec Media - General» |
 | 22-12-2026 | 2.1 cambiada: en Digitec Media, Tech Data siempre al proveedor `75`, también con ISP; el `864` está bloqueado y ya no se usa. Sustituye a la del 19-12-2026 | JP; chat «Digitec Media - General» |
 | 19-12-2026 | 2.1 Digitec Media: factura de Tech Data con parte de ISP y parte con IVA, partida en dos, ISP al proveedor `864` y el resto al `75` | Abelardo y Gloria (Sofys), por correo a JP; chat «Digitec Media - General» |
 | `S` | Bloqueado | **No puede pedir**: se trata como si no estuviera en el maestro |
@@ -61,15 +62,22 @@ En el maestro de clientes (`CLI.csv`), la columna **`BLQ`** dice si el cliente e
 Las reglas de un solo cliente van en su módulo de `digitec-apps/apps`. Las empresas que no tienen módulo allí (sus facturas se
 procesan fuera de la plataforma) llevan sus reglas aquí, cada una con el nombre de la empresa en el título.
 
-### 2.1 Digitec Media: Tech Data va siempre al proveedor 75
+### 2.1 Digitec Media: facturas de Tech Data con inversión del sujeto pasivo
 
-En el WinSofys de **Digitec Media**, todas las facturas de Tech Data van con `CODPRO` = **`75`** (TECH DATA ESPAÑA, S.L.U.), también
-las que llevan una parte o la totalidad con **inversión del sujeto pasivo** (ISP). No se parten en dos.
+En el WinSofys de **Digitec Media**, Tech Data tiene **dos códigos de proveedor**: **`75`** (TECH DATA ESPAÑA, S.L.U.) para lo que
+lleva IVA normal y **`864`** (TECH DATA ESPAÑA S.L. UNIP) para lo que va con **inversión del sujeto pasivo** (ISP).
 
-- El proveedor `864` (TECH DATA ESPAÑA S.L. UNIP) está bloqueado en WinSofys (`BLQPRO` = S) y no se usa (regla 1.1).
-- Esto sustituye a la versión del 19-12-2026, que mandaba la parte con ISP al `864` y la parte con IVA al `75`. Las facturas de
-  agosto y septiembre de 2026 que Sofys metió a mano en el `864` se quedan como están.
-- Cada línea lleva su `TIPOIVA` (0 en las de ISP), y en `OBSERVACIONES` se dice qué parte va con ISP.
+- Cuando una factura de Tech Data tiene **una parte con ISP y otra con IVA**, en el Excel 2 salen **dos facturas**: una con
+  `CODPRO` = `864` con las líneas de ISP y otra con `CODPRO` = `75` con las líneas con IVA.
+- Las dos llevan el mismo `NUMFACPROVEEDOR`, la misma fecha y la misma `CARPETA`, y cada una su número IA (`NUMFACCAB`).
+  `BASE_IMPONIBLE`, `CUOTA_IVA` y `TOTAL` son los de su parte; entre las dos suman los de la factura.
+- El proveedor `864` estuvo bloqueado (`BLQPRO` = S) hasta el 23-12-2026; Sofys lo desbloqueó para esto.
+- El canon LPI (copyright fee) va con su artículo, en la parte que le toque a ese artículo.
+- En `OBSERVACIONES` de cada una se dice que es una factura partida y el número IA de la otra parte.
+- Si **toda** la factura es de ISP, va entera al `864`. Así las metió Sofys en agosto y septiembre de 2026 (8283639475, 8284023162,
+  8284704564 y el abono 8284874064).
+- Ejemplo en WinSofys: la factura 8283639483 del 06-08-2026 está en el registro 2601017 (proveedor 864, 771,59) y en el registro
+  2601016 (proveedor 75, 22,05).
 
 ## Registro
 
