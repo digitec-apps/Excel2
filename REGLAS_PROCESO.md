@@ -41,10 +41,6 @@ En el maestro de clientes (`CLI.csv`), la columna **`BLQ`** dice si el cliente e
 
 | `BLQ` | Significa | En pedidos |
 |---|---|---|
-| 25-12-2026 | 2.2 Digitec Media: Esprinet sin IVA (ISP) al proveedor `131` y con IVA al `279`; las mixtas, partidas en dos | JP, por el aviso de la ficha del 131 en WinSofys; chat «Digitec Media - General» |
-| 23-12-2026 | 2.1 vuelve a la versión del 19-12-2026: la parte con ISP de Tech Data al proveedor `864` (desbloqueado) y la parte con IVA al `75`. Anula el cambio del 22-12-2026, que fue un malentendido | Gloria (Sofys) a JP; chat «Digitec Media - General» |
-| 22-12-2026 | 2.1 cambiada: en Digitec Media, Tech Data siempre al proveedor `75`, también con ISP; el `864` está bloqueado y ya no se usa. Sustituye a la del 19-12-2026 | JP; chat «Digitec Media - General» |
-| 19-12-2026 | 2.1 Digitec Media: factura de Tech Data con parte de ISP y parte con IVA, partida en dos, ISP al proveedor `864` y el resto al `75` | Abelardo y Gloria (Sofys), por correo a JP; chat «Digitec Media - General» |
 | `S` | Bloqueado | **No puede pedir**: se trata como si no estuviera en el maestro |
 | `A` | Con avisos | **Sí puede pedir**, como cualquier otro |
 | `N` o vacío | Normal | Sí puede pedir |
@@ -98,6 +94,10 @@ lo que lleva IVA y **`131`** para lo que va **sin IVA** (inversión del sujeto p
 
 | Fecha | Regla | Pedido por |
 |---|---|---|
+| 25-12-2026 | 2.2 Digitec Media: Esprinet sin IVA (ISP) al proveedor `131` y con IVA al `279`; las mixtas, partidas en dos | JP, por el aviso de la ficha del 131 en WinSofys; chat «Digitec Media - General» |
+| 23-12-2026 | 2.1 vuelve a la versión del 19-12-2026: la parte con ISP de Tech Data al proveedor `864` (desbloqueado) y la parte con IVA al `75`. Anula el cambio del 22-12-2026, que fue un malentendido | Gloria (Sofys) a JP; chat «Digitec Media - General» |
+| 22-12-2026 | 2.1 cambiada: en Digitec Media, Tech Data siempre al proveedor `75`, también con ISP; el `864` está bloqueado y ya no se usa. Sustituye a la del 19-12-2026 | JP; chat «Digitec Media - General» |
+| 19-12-2026 | 2.1 Digitec Media: factura de Tech Data con parte de ISP y parte con IVA, partida en dos, ISP al proveedor `864` y el resto al `75` | Abelardo y Gloria (Sofys), por correo a JP; chat «Digitec Media - General» |
 | 17-12-2026 | 1.2 Clientes con `BLQ = S` en `CLI.csv`: no pueden pedir (`A` = con avisos, sí pueden) | JP (chat de Utilpérez, Desarrollo IA), con la columna de Rosario |
 | 16-12-2026 | 1.1 Artículos que solo vende un proveedor bloqueado: no se usan ni se ofrecen en pedidos | JP (mismo chat) |
 | 16-12-2026 | 1.1 Alcance: solo importación (Excel 2) y pedidos; no paneles, históricos, analítica ni consultas | JP (mismo chat) |
