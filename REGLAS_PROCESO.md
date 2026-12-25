@@ -41,6 +41,7 @@ En el maestro de clientes (`CLI.csv`), la columna **`BLQ`** dice si el cliente e
 
 | `BLQ` | Significa | En pedidos |
 |---|---|---|
+| 25-12-2026 | 2.2 Digitec Media: Esprinet sin IVA (ISP) al proveedor `131` y con IVA al `279`; las mixtas, partidas en dos | JP, por el aviso de la ficha del 131 en WinSofys; chat «Digitec Media - General» |
 | 23-12-2026 | 2.1 vuelve a la versión del 19-12-2026: la parte con ISP de Tech Data al proveedor `864` (desbloqueado) y la parte con IVA al `75`. Anula el cambio del 22-12-2026, que fue un malentendido | Gloria (Sofys) a JP; chat «Digitec Media - General» |
 | 22-12-2026 | 2.1 cambiada: en Digitec Media, Tech Data siempre al proveedor `75`, también con ISP; el `864` está bloqueado y ya no se usa. Sustituye a la del 19-12-2026 | JP; chat «Digitec Media - General» |
 | 19-12-2026 | 2.1 Digitec Media: factura de Tech Data con parte de ISP y parte con IVA, partida en dos, ISP al proveedor `864` y el resto al `75` | Abelardo y Gloria (Sofys), por correo a JP; chat «Digitec Media - General» |
@@ -78,6 +79,20 @@ lleva IVA normal y **`864`** (TECH DATA ESPAÑA S.L. UNIP) para lo que va con **
   8284704564 y el abono 8284874064).
 - Ejemplo en WinSofys: la factura 8283639483 del 06-08-2026 está en el registro 2601017 (proveedor 864, 771,59) y en el registro
   2601016 (proveedor 75, 22,05).
+
+### 2.2 Digitec Media: facturas de Esprinet con y sin IVA
+
+Igual que Tech Data (2.1), Esprinet tiene **dos códigos** en el WinSofys de **Digitec Media**, los dos con el CIF B84443985: **`279`** para
+lo que lleva IVA y **`131`** para lo que va **sin IVA** (inversión del sujeto pasivo, ISP; en la factura, código de IVA `RC`).
+
+- Factura **toda sin IVA**: entera al `131`. Factura **toda con IVA**: entera al `279`.
+- Factura **mixta**: sale partida en **dos facturas**, con las líneas `RC` al `131` y las demás al `279`, y las mismas condiciones que en la
+  2.1 (mismo `NUMFACPROVEEDOR`, fecha y `CARPETA`; un número IA cada una; importes de su parte; aviso en `OBSERVACIONES`). El canon LPI va
+  con su artículo.
+- `IVA_PROVEEDOR` es `N` en la del `131` y `S` en la del `279`.
+- El `131` tiene `BLQPRO` = A (con avisos: «USAR SÓLO PARA FACTURAS SIN IVA (PORTÁTILES)»), no S: se puede usar.
+- Ejemplo en WinSofys: la factura M026029308 del 12-06-2026 está en el registro 2600802 (proveedor 131, 575,02) y en el registro
+  2600803 (proveedor 279, 84,00).
 
 ## Registro
 
