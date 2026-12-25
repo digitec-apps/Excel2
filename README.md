@@ -3,7 +3,7 @@
 **Única fuente de verdad del formato Excel 2** con el que las aplicaciones de Digitec Media (apps.digitecmedia.com) entregan a
 WinSofys los documentos leídos con IA (facturas y albaranes de proveedor, pedidos de cliente…).
 
-**Versión vigente: 1.10 (09-12-2026).**
+**Versión vigente: 1.11 (25-12-2026).**
 
 | Fichero | Qué es |
 |---|---|
