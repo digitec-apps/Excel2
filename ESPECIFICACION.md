@@ -1,6 +1,6 @@
 # Excel 2 de WinSofys — Especificación
 
-**Versión vigente: 1.11 (25-12-2026).** Historial en [CAMBIOS.md](CAMBIOS.md). Ejemplos: [ejemplo/Excel2_ejemplo.xlsx](ejemplo/Excel2_ejemplo.xlsx)
+**Versión vigente: 1.12 (28-12-2026).** Historial en [CAMBIOS.md](CAMBIOS.md). Ejemplos: [ejemplo/Excel2_ejemplo.xlsx](ejemplo/Excel2_ejemplo.xlsx)
 (facturas de proveedor, CFP) y [ejemplo/Excel2_ejemplo_CAP.xlsx](ejemplo/Excel2_ejemplo_CAP.xlsx) (albaranes de proveedor, CAP).
 
 El Excel 2 es el formato con el que las aplicaciones de Digitec Media (apps.digitecmedia.com) entregan documentos leídos con IA a
@@ -55,6 +55,14 @@ Y las **tres primeras columnas llevan el nombre de su hoja**: `CAB` en Cabecera 
   separador de miles; sin redondeo forzado (precios calculados, hasta 4 decimales). `DTO` y `TIPOIVA` en % (12.5 = 12,5 %).
 - **Textos**: celda de texto. Los **códigos** (CODART, CODPRO, CODCLI, NUMPED…) siempre como texto: conservan ceros a la izquierda y
   puntos (`0191010300305`, `0202`). Saltos de línea dentro de un texto se cambian por espacios.
+- **Tamaño máximo de los textos** (1.12): WinSofys no importa una línea cuya descripción no quepa en su campo.
+  - **`DESCRIPCION` y `TEXTO_LEIDO`: 65 caracteres.** Si el texto es más largo, **no se recorta: se trocea en varias líneas**, cortando
+    entre palabras. La primera lleva el artículo, la cantidad, el precio y todo lo demás; las siguientes, artículo `-`, el resto del
+    texto y 0 en CANTIDAD, PRECIO y DTO. `LINEA` sigue de 10 en 10.
+  - `NUMFACPROVEEDOR` (`NUMALBPROVEEDOR`, `NUMHOJA`): 30. `LOTEPROVEED`: 40. Se recortan y el valor completo va en OBSERVACIONES.
+  - `CODART`: 15. No se recorta nunca, porque un código cortado es otro código.
+  - El 65 lo ha fijado Abelardo; los demás salen de los campos de la base de WinSofys de Digitec Media (28-12-2026) y están pendientes
+    de que Sofys los confirme.
 - **Importes** siempre **sin IVA** (base). Un abono o rectificativa negativa lleva importes negativos.
 - Nº de documento IA: **`IA-` + 7 cifras** (`IA-0000024`), único por cliente y nunca reutilizado; es también el nombre de su original
   (`IA-0000024.pdf`; si hay más, `IA-0000024-2.jpg`, `-3`…).
@@ -137,8 +145,8 @@ Vacías → 0 en CANTIDAD, PRECIO y DTO.
   van a nombre de la empresa (se decide por el CIF del destinatario; un ticket sin destinatario es gasto): BASE = TOTAL, CUOTA_IVA 0,
   TIPOIVA 0.
 - **Todas las líneas del detalle pasan**, tengan o no código, cantidad, precio o importe; solo quedan fuera el pie (base, IVA,
-  total, vencimientos) y los subtotales. **Un renglón impreso = una línea** (no se juntan renglones; solo se une una frase cortada a
-  la mitad).
+  total, vencimientos) y los subtotales. **Un renglón impreso = una línea** (no se juntan renglones; solo se une la descripción de un
+  artículo o trabajo cortada a la mitad). Una **nota de varios renglones** son varias líneas, una por renglón (Gloria, 28-12-2026).
 - Sofys: cuando una factura agrupa varios pedidos («****** N/PED …»), una línea en blanco con artículo `-` antes de cada pedido menos
   el primero (ajuste de Sofys, activado).
 - Sofys: `TEXTO_LEIDO` lleva solo la descripción de la línea, sin la referencia o código del artículo del proveedor (p. ej. `CUOTA

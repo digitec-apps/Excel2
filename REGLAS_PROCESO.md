@@ -90,10 +90,23 @@ lo que lleva IVA y **`131`** para lo que va **sin IVA** (inversión del sujeto p
 - Ejemplo en WinSofys: la factura M026029308 del 12-06-2026 está en el registro 2600802 (proveedor 131, 575,02) y en el registro
   2600803 (proveedor 279, 84,00).
 
+### 2.3 Digitec Media, Sofys e Itelinova: `HORATECS` y `HORATECD`
+
+Son las horas de técnico, y **solo las usan estas tres empresas** (en sus WinSofys y en las facturas que se hacen entre ellas). En los
+demás clientes esta regla no existe.
+
+- **Siempre que en una línea aparezca `HORATECS` o `HORATECD`, `CODART` es ese código**, en la columna del código o al principio del
+  texto, aunque la descripción de la factura no se parezca a la de la ficha del artículo y aunque el artículo no venga en el maestro.
+  Nunca `-` ni otro artículo parecido.
+- **`DESCRIPCION` y `TEXTO_LEIDO` son los de la factura** (el trabajo hecho, sin el código delante), nunca la descripción de la ficha.
+- Ejemplo: `HORATECS REVISIÓN Y MANTENIMIENTO SERVIDOR` → `CODART` = `HORATECS`, `DESCRIPCION` = `REVISIÓN Y MANTENIMIENTO SERVIDOR`.
+- En Sofys lo aplica su módulo desde la 1.2.9. Digitec Media e Itelinova no tienen módulo: lo aplica quien prepare el Excel 2.
+
 ## Registro
 
 | Fecha | Regla | Pedido por |
 |---|---|---|
+| 28-12-2026 | 2.3 Digitec Media, Sofys e Itelinova: `HORATECS` y `HORATECD`, siempre con su código y con la descripción de la factura; solo las usan esas tres empresas | JP, por el correo de Gloria del 28-12 (factura 2601810); chat «Digitec Media - General» |
 | 25-12-2026 | 2.2 Digitec Media: Esprinet sin IVA (ISP) al proveedor `131` y con IVA al `279`; las mixtas, partidas en dos | JP, por el aviso de la ficha del 131 en WinSofys; chat «Digitec Media - General» |
 | 23-12-2026 | 2.1 vuelve a la versión del 19-12-2026: la parte con ISP de Tech Data al proveedor `864` (desbloqueado) y la parte con IVA al `75`. Anula el cambio del 22-12-2026, que fue un malentendido | Gloria (Sofys) a JP; chat «Digitec Media - General» |
 | 22-12-2026 | 2.1 cambiada: en Digitec Media, Tech Data siempre al proveedor `75`, también con ISP; el `864` está bloqueado y ya no se usa. Sustituye a la del 19-12-2026 | JP; chat «Digitec Media - General» |
