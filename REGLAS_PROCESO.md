@@ -12,6 +12,8 @@ vengan de Sofys (Abelardo, Rosario, Gloria).
 - Una regla que solo afecta a un cliente no va aquí: va en su módulo de `digitec-apps/apps`.
 - Cada regla nueva lleva fecha y quién la pidió, y una fila en el registro del final. Lo más reciente, arriba del registro.
 - Estas reglas no cambian columnas: no suben la versión del formato.
+- **Los cambios que pide Sofys (Abelardo, Rosario, Gloria) se hacen y se activan directamente**, sin preguntar antes si WinSofys ya los
+  lee ni esperar su confirmación (JP, 28-12-2026). Se les avisa de lo que ha cambiado.
 
 ## 1. Maestros
 
@@ -106,6 +108,7 @@ demás clientes esta regla no existe.
 
 | Fecha | Regla | Pedido por |
 |---|---|---|
+| 28-12-2026 | Los cambios que pide Sofys se hacen y se activan sin esperar confirmación | JP; chat «Digitec Media - General» |
 | 28-12-2026 | 2.3 Digitec Media, Sofys e Itelinova: `HORATECS` y `HORATECD`, siempre con su código y con la descripción de la factura; solo las usan esas tres empresas | JP, por el correo de Gloria del 28-12 (factura 2601810); chat «Digitec Media - General» |
 | 25-12-2026 | 2.2 Digitec Media: Esprinet sin IVA (ISP) al proveedor `131` y con IVA al `279`; las mixtas, partidas en dos | JP, por el aviso de la ficha del 131 en WinSofys; chat «Digitec Media - General» |
 | 23-12-2026 | 2.1 vuelve a la versión del 19-12-2026: la parte con ISP de Tech Data al proveedor `864` (desbloqueado) y la parte con IVA al `75`. Anula el cambio del 22-12-2026, que fue un malentendido | Gloria (Sofys) a JP; chat «Digitec Media - General» |

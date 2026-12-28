@@ -1,6 +1,6 @@
 # Excel 2 de WinSofys — Especificación
 
-**Versión vigente: 1.12 (28-12-2026).** Historial en [CAMBIOS.md](CAMBIOS.md). Ejemplos: [ejemplo/Excel2_ejemplo.xlsx](ejemplo/Excel2_ejemplo.xlsx)
+**Versión vigente: 1.13 (28-12-2026).** Historial en [CAMBIOS.md](CAMBIOS.md). Ejemplos: [ejemplo/Excel2_ejemplo.xlsx](ejemplo/Excel2_ejemplo.xlsx)
 (facturas de proveedor, CFP) y [ejemplo/Excel2_ejemplo_CAP.xlsx](ejemplo/Excel2_ejemplo_CAP.xlsx) (albaranes de proveedor, CAP).
 
 El Excel 2 es el formato con el que las aplicaciones de Digitec Media (apps.digitecmedia.com) entregan documentos leídos con IA a
@@ -69,9 +69,9 @@ Y las **tres primeras columnas llevan el nombre de su hoja**: `CAB` en Cabecera 
 
 ## 4. Hoja `Cabecera` (una fila por documento)
 
-Orden fijo: **20 columnas (A–T) en CFP** y 17 (A–Q) en los demás tipos, CAP incluido. Las tres de más, `NIF_LEIDO`, `TIPO_PROVEEDOR` e
-`IVA_PROVEEDOR`, van detrás de `PROVEEDOR_LEIDO` desde la versión 1.11, así que en CFP las siguientes están tres sitios más a la derecha
-que antes. La primera letra de la tabla es la de CFP y la segunda, la de los demás tipos. Títulos para CFP; en otros tipos, ver la
+Orden fijo: **21 columnas (A–U) en CFP** y 17 (A–Q) en los demás tipos, CAP incluido. De las cuatro de más, `NIF_LEIDO`,
+`TIPO_PROVEEDOR` e `IVA_PROVEEDOR` van detrás de `PROVEEDOR_LEIDO` desde la versión 1.11, así que en CFP las siguientes están tres sitios
+más a la derecha que antes, y `NREFERENCIA` va la última desde la 1.13. La primera letra de la tabla es la de CFP y la segunda, la de los demás tipos. Títulos para CFP; en otros tipos, ver la
 tabla del apartado 2.
 
 | CFP | Otros | Columna | Contenido | Obligatoria | Formato |
@@ -96,6 +96,7 @@ tabla del apartado 2.
 | R | O | `CUOTA_IVA` | Suma de cuotas de IVA y recargo. En un gasto, 0 | Facturas | número |
 | S | P | `TOTAL` | Total del documento | Facturas | número |
 | T | Q | `PEDIDO_PROVEEDOR` | Nº de pedido **propio del proveedor** (su pedido de venta), distinto del nuestro (`PEDPROVEED`) | Si consta | texto |
+| U | — | `NREFERENCIA` | Lo que va en la casilla **N/REFERENCIA** de la factura en WinSofys (`NRECFP`). En Sofys, el cliente final de las facturas de Digitec Media e Itelinova. Ver las reglas de CFP en el apartado 6 | Si consta | texto (máx. 30) |
 
 ## 5. Hoja `Detalle` (una fila por línea)
 
@@ -153,6 +154,9 @@ Vacías → 0 en CANTIDAD, PRECIO y DTO.
   ASESORAMIENTO NOVIEMBRE`, no `CSS30 CUOTA ASESORAMIENTO NOVIEMBRE`). `DESCRIPCION` no cambia: en las líneas `-` sigue con el texto
   completo de la factura. Dulmont (CAP) sigue con referencia + descripción.
 - CIF, BASE_IMPONIBLE, CUOTA_IVA y TOTAL rellenos.
+- **`NREFERENCIA`** (1.13): en las facturas de **Digitec Media e Itelinova**, el nombre del cliente de la línea «Cliente: CÓDIGO NOMBRE», sin
+  el código: `Cliente: SENCH123 SENCHERMES` → `SENCHERMES`. Si la factura es de dos clientes, los dos separados por « / ». Máximo 30
+  caracteres. En las facturas de los demás proveedores, vacía.
 - **`TIPO_PROVEEDOR`** es el del país del proveedor: España = `N`, otro país de la UE = `C`, cualquier otro = `E`. Si no se lee el país,
   sale del NIF: CIF/DNI/NIE español = `N` (también los que empiezan por `W`, sucursales en España), prefijo de un país de la UE = `C`,
   otro prefijo = `E`. Un NIF español que empieza por `N` es de una entidad extranjera: decide el país de su dirección. Sin país ni
