@@ -104,10 +104,27 @@ demás clientes esta regla no existe.
 - Ejemplo: `HORATECS REVISIÓN Y MANTENIMIENTO SERVIDOR` → `CODART` = `HORATECS`, `DESCRIPCION` = `REVISIÓN Y MANTENIMIENTO SERVIDOR`.
 - En Sofys lo aplica su módulo desde la 1.2.9. Digitec Media e Itelinova no tienen módulo: lo aplica quien prepare el Excel 2.
 
+### 2.4 Digitec Media: facturas de proveedores no nacionales
+
+Criterios de Gloria (Sofys) al revisar las de octubre y noviembre de 2026.
+
+- **Manda el CIF de la factura, no el nombre.** Si el CIF de la factura no es el de la ficha, no es ese proveedor: se da de alta uno nuevo con
+  ese CIF (la misma empresa puede facturar desde varias sucursales). Hasta que exista, `CODPRO` = `9999` y aviso en `OBSERVACIONES`.
+  Ejemplo: Shenzhenshinanshanqu… con `N0288201G` no es el `329` (`FR52982062416`).
+- **Comunitario que cobra IVA español → gasto** (`TIPO` = `GAS`, por el total con IVA). Ejemplo: Apple Distribution International.
+- **Inversión del sujeto pasivo → `TIPO_PROVEEDOR` = `X`**, IVA no, moneda euro. Hay que leer el texto de la factura para saber si es comunitario,
+  extracomunitario o de inversión. Ejemplos: `632` Hong Kong Ugreen, `871` Shenzhen Huajianli, `864` Tech Data y `131` Esprinet.
+- **Facturas en dólares → extracomunitario**, con el importe en euros que se cobró en la tarjeta o PayPal. Ejemplo: `427` JetBackup.
+- **Comunitario sin CIF en la factura**: se busca el CIF en internet. Si aparece, se usa y se dice en `OBSERVACIONES`; si no, va como gasto.
+- **Lo que no pone «Factura» no se mete como factura: es gasto.** Recibos y notas de crédito de vendedores de Amazon (DHBTECH, CHLABS).
+  Si la nota de crédito anula una factura del mismo vendedor, la factura va también a gasto, para que las dos queden a 0.
+- **Factura de un vendedor chino sin CIF**: sí se mete como factura; el proveedor se da de alta como extranjero, IVA no, moneda euro y CIF en blanco.
+
 ## Registro
 
 | Fecha | Regla | Pedido por |
 |---|---|---|
+| 30-12-2026 | 2.4 Digitec Media: facturas de proveedores no nacionales (manda el CIF de la factura, comunitario con IVA a gasto, inversión del sujeto pasivo `X`, recibos y notas de crédito a gasto…) | Gloria (Sofys), correo «RE: FACTURAS DIGITEC» del 29-12-2026; chat «Digitec Media - General» |
 | 28-12-2026 | Los cambios que pide Sofys se hacen y se activan sin esperar confirmación | JP; chat «Digitec Media - General» |
 | 28-12-2026 | 2.3 Digitec Media, Sofys e Itelinova: `HORATECS` y `HORATECD`, siempre con su código y con la descripción de la factura; solo las usan esas tres empresas | JP, por el correo de Gloria del 28-12 (factura 2601810); chat «Digitec Media - General» |
 | 25-12-2026 | 2.2 Digitec Media: Esprinet sin IVA (ISP) al proveedor `131` y con IVA al `279`; las mixtas, partidas en dos | JP, por el aviso de la ficha del 131 en WinSofys; chat «Digitec Media - General» |

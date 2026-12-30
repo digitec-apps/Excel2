@@ -1,6 +1,6 @@
 # Excel 2 de WinSofys — Especificación
 
-**Versión vigente: 1.13 (28-12-2026).** Historial en [CAMBIOS.md](CAMBIOS.md). Ejemplos: [ejemplo/Excel2_ejemplo.xlsx](ejemplo/Excel2_ejemplo.xlsx)
+**Versión vigente: 1.14 (30-12-2026).** Historial en [CAMBIOS.md](CAMBIOS.md). Ejemplos: [ejemplo/Excel2_ejemplo.xlsx](ejemplo/Excel2_ejemplo.xlsx)
 (facturas de proveedor, CFP) y [ejemplo/Excel2_ejemplo_CAP.xlsx](ejemplo/Excel2_ejemplo_CAP.xlsx) (albaranes de proveedor, CAP).
 
 El Excel 2 es el formato con el que las aplicaciones de Digitec Media (apps.digitecmedia.com) entregan documentos leídos con IA a
@@ -82,7 +82,7 @@ tabla del apartado 2.
 | D | D | `CODPRO` (`CODCLI`) | Código del proveedor / cliente en WinSofys. **Nunca vacío: si no se identifica, `9999`** (varios) | Sí | texto |
 | E | E | `PROVEEDOR_LEIDO` (`CLIENTE_LEIDO`) | Nombre tal como se leyó | Sí | texto |
 | F | — | `NIF_LEIDO` | CIF, NIF o DNI del proveedor tal como se leyó (el mismo valor que `CIF`, que sigue en su sitio) | Si consta | texto |
-| G | — | `TIPO_PROVEEDOR` | **`N`** nacional, **`C`** comunitario (UE), **`E`** extracomunitario. Ver las reglas de CFP en el apartado 6 | Sí, salvo que no se pueda saber | texto (1 letra) |
+| G | — | `TIPO_PROVEEDOR` | **`N`** nacional, **`C`** comunitario (UE), **`E`** extracomunitario, **`X`** inversión del sujeto pasivo (1.14). Es la clave de la ficha del proveedor (`ClaPro`). Ver las reglas de CFP en el apartado 6 | Sí, salvo que no se pueda saber | texto (1 letra) |
 | H | — | `IVA_PROVEEDOR` | **`S`** si el proveedor factura con IVA español, **`N`** si no | Sí, salvo que no se pueda saber | texto (1 letra) |
 | I | F | `NUMFACPROVEEDOR` (`NUMALBPROVEEDOR`, `NUMHOJA`) | Nº de factura / albarán del proveedor (pedidos: nº de hoja del cliente) | Si consta | texto |
 | J | G | `TIPO` | `FACTURA`, `ABONO`, **`GAS`** (gasto), `ALBARAN`, `PEDIDO`… | Sí | texto |
@@ -161,6 +161,10 @@ Vacías → 0 en CANTIDAD, PRECIO y DTO.
   sale del NIF: CIF/DNI/NIE español = `N` (también los que empiezan por `W`, sucursales en España), prefijo de un país de la UE = `C`,
   otro prefijo = `E`. Un NIF español que empieza por `N` es de una entidad extranjera: decide el país de su dirección. Sin país ni
   NIF, vacía.
+- **`TIPO_PROVEEDOR` = `X`** (1.14; Gloria, 29-12-2026): factura con **inversión del sujeto pasivo** de un proveedor con CIF español (nacional) o con
+  NIF español de entidad extranjera (`N…`, `ESN…`), aunque su dirección sea de fuera de la UE. Se lee en el texto de la factura («Inversión del sujeto
+  pasivo», art. 84.Uno.2º o art. 194 de la Directiva 2006/112/CE). Manda sobre `N` y `E`; `IVA_PROVEEDOR` = `N`. Un proveedor con NIF-IVA de otro país
+  de la UE sigue siendo `C` aunque ponga «reverse charge» (art. 196: Google, Anthropic, Elementor).
 - **`IVA_PROVEEDOR`** sigue el mismo criterio que `IVAPRO` de la ficha: `S` si la factura lleva cuota de IVA y `N` si no la lleva
   (inversión del sujeto pasivo, intracomunitaria, extranjero sin IVA). En un gasto (`GAS`), donde la cuota va siempre a 0: `S` si el
   proveedor es nacional y `N` si no. Sin datos para saberlo, vacía.
