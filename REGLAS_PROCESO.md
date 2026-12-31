@@ -122,6 +122,8 @@ Criterios de Gloria (Sofys) al revisar las de octubre y noviembre de 2026.
 - **El alta de los proveedores nuevos la hace WinSofys al importar** (JP, 30-12-2026), no JP a mano. Sale de la cabecera: `CODPRO` = `9999` con
   `PROVEEDOR_LEIDO`, `NIF_LEIDO`, `TIPO_PROVEEDOR` e `IVA_PROVEEDOR`. Por eso `PROVEEDOR_LEIDO` lleva **solo el nombre**, sin aclaraciones
   («vendedor de Amazon» va en `OBSERVACIONES`), igual en todas las facturas del mismo proveedor.
+- **Número de factura**: si la factura trae un número, se pone aunque la plantilla del vendedor esté mal rellenada, sin el «e.g.» de delante
+  (`e.g.INV-ES-09565006-2026-50303` → `INV-ES-09565006-2026-50303`; Gloria, 30-12-2026), y se dice en `OBSERVACIONES`.
 
 ## Registro
 
